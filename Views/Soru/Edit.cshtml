@@ -1,0 +1,34 @@
+@model SoruCevapPortal.Models.Soru
+@{
+    ViewData["Title"] = "Soru Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Soruyu Düzenle</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id">
+                    <input type="hidden" asp-for="KullaniciId">
+                    <input type="hidden" asp-for="Tarih">
+                    <input type="hidden" asp-for="CozulduMu">
+                    <div class="mb-3">
+                        <label asp-for="Baslik" class="form-label fw-semibold">Başlık</label>
+                        <input asp-for="Baslik" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Icerik" class="form-label fw-semibold">İçerik</label>
+                        <textarea asp-for="Icerik" class="form-control" rows="8" required></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning"><i class="bi bi-save"></i> Güncelle</button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary"><i class="bi bi-x"></i> İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

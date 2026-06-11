@@ -1,0 +1,89 @@
+﻿@model List<SoruCevapPortal.Models.Soru>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-amber"><i class="bi bi-question-circle"></i> Tüm Sorular</h2>
+        <p class="text-muted">Son sorulan soruları görüntüleyin.</p>
+    </div>
+    <div>
+        <a asp-controller="Soru" asp-action="Create" class="btn btn-amber"><i class="bi bi-plus-circle"></i> Soru Sor</a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+        <form method="get" class="search-box mx-auto">
+            <div class="input-group">
+                <input name="ara" class="form-control" placeholder="Soru ara..." value="@ViewBag.SearchTerm">
+                <button type="submit" class="btn btn-amber"><i class="bi bi-search"></i> Ara</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> "<strong>@ViewBag.SearchTerm</strong>" için @Model.Count adet sonuç bulundu.
+        <a asp-action="Index" class="float-end">Temizle</a>
+    </div>
+}
+
+@foreach (var soru in Model)
+{
+    <div class="card question-card mb-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h5 class="card-title mb-1">
+                        <a asp-controller="Soru" asp-action="Details" asp-route-id="@soru.Id" class="text-decoration-none text-dark">
+                            @soru.Baslik
+                        </a>
+                    </h5>
+                    <small class="text-muted">
+                        <i class="bi bi-person"></i> @soru.Kullanici.AdSoyad
+                        <i class="bi bi-clock ms-2"></i> @soru.Tarih.ToString("dd.MM.yyyy HH:mm")
+                    </small>
+                </div>
+                <div class="text-end">
+                    @if (soru.CozulduMu)
+                    {
+                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Çözüldü</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass"></i> Bekliyor</span>
+                    }
+                    <br>
+                    <small class="text-muted">@soru.Cevaplar.Count cevap</small>
+                </div>
+            </div>
+            <p class="card-text mt-2 text-muted">
+                @(soru.Icerik.Length > 200 ? soru.Icerik.Substring(0, 200) + "..." : soru.Icerik)
+            </p>
+            <a asp-controller="Soru" asp-action="Details" asp-route-id="@soru.Id" class="btn btn-sm btn-outline-amber">
+                <i class="bi bi-eye"></i> Detay & Cevaplar
+            </a>
+        </div>
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="card">
+        <div class="card-body text-center text-muted py-5">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+            {
+                <span>Aramanızla eşleşen soru bulunamadı.</span>
+            }
+            else
+            {
+                <span>Henüz soru eklenmemiş. <a asp-controller="Soru" asp-action="Create">İlk soruyu sor!</a></span>
+            }
+        </div>
+    </div>
+}
